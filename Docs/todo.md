@@ -1,0 +1,487 @@
+# Project TODO
+
+## Phase 0 - Product definition and scope lock
+- [ ] Confirm the MVP scope for the first release:
+  - [ ] Home page with client introduction and editable content blocks
+  - [ ] Blog page with doctor-only publishing flow
+  - [ ] Appointment booking page with fixed time slots, payment, reschedule, cancel, and refund request flow
+  - [ ] Sign in page with phone OTP and Google login
+  - [ ] Admin dashboard for doctor and receptionist roles
+  - [ ] Patient record module for doctor-only notes, problem history, and cure records
+  - [ ] Monthly reports exported as Excel from admin dashboard
+- [ ] Define the user types and access rules:
+  - [ ] Guest visitor
+  - [ ] Patient
+  - [ ] Receptionist
+  - [ ] Doctor
+  - [ ] Super-admin if needed for system-level recovery
+- [ ] Finalize the site tone, branding, and content direction
+- [ ] Collect legal and operational requirements:
+  - [ ] Cancellation window rules
+  - [ ] Refund approval process
+  - [ ] Appointment confirmation rules
+  - [ ] WhatsApp consent and notification policy
+  - [ ] Data privacy and retention policy
+- [ ] Confirm deployment target and environment strategy
+  - [ ] Frontend on Vercel
+  - [ ] Backend on Render or Fly
+  - [ ] PostgreSQL on Supabase
+- [ ] Confirm external services to be used:
+  - [ ] Firebase Auth for phone OTP and Google login
+  - [ ] Razorpay for payments
+  - [ ] WhatsApp API provider for invoice and reminders
+
+## Phase 1 - Architecture and project setup
+- [ ] Create a monorepo structure with clear separation of concerns
+  - [ ] apps/web for Next.js frontend
+  - [ ] apps/api for Node.js backend
+  - [ ] packages/shared for shared types and validation rules if needed
+  - [ ] docs for planning and process documents
+- [ ] Choose the frontend stack details
+  - [ ] Next.js App Router
+  - [ ] TypeScript
+  - [ ] Tailwind CSS or a design system equivalent
+  - [ ] Responsive layout system
+- [ ] Choose the backend stack details
+  - [ ] Node.js with Express or Nest-style structure
+  - [ ] TypeScript
+  - [ ] Validation layer for request schemas
+  - [ ] Centralized auth and role middleware
+- [ ] Set up environment variable strategy
+  - [ ] Local development env files
+  - [ ] Staging env files
+  - [ ] Production env files
+  - [ ] Secret handling for Firebase, Razorpay, WhatsApp, and database
+- [ ] Define database migration and seed strategy
+  - [ ] Schema migrations
+  - [ ] Admin seed data
+  - [ ] Sample appointment slots
+- [ ] Set up linting, formatting, and code standards
+  - [ ] ESLint
+  - [ ] Prettier
+  - [ ] TypeScript strict mode
+  - [ ] Path aliases
+- [ ] Define folder conventions for the project
+  - [ ] Feature folders
+  - [ ] Shared folders
+  - [ ] API service folders
+  - [ ] Utility folders
+  - [ ] Schema folders
+
+## Phase 2 - Information architecture and UX
+- [ ] Map the public site navigation
+  - [ ] Home
+  - [ ] Blog
+  - [ ] Appointment
+  - [ ] Sign in
+- [ ] Design the home page sections
+  - [ ] Hero area
+  - [ ] About the psychologist section
+  - [ ] Services section
+  - [ ] Call-to-action section
+  - [ ] Testimonials or credibility section
+  - [ ] Contact and location section
+- [ ] Design the blog page structure
+  - [ ] Featured blog list
+  - [ ] Category or tag filters if needed
+  - [ ] Individual blog detail pages
+  - [ ] Admin create/edit workflow
+- [ ] Design the appointment flow
+  - [ ] Select service or session type
+  - [ ] Choose available slot
+  - [ ] Enter patient details
+  - [ ] Review booking summary
+  - [ ] Pay through Razorpay
+  - [ ] Booking confirmation page
+  - [ ] Reschedule flow
+  - [ ] Cancel flow with refund request
+- [ ] Design the sign in flow
+  - [ ] Phone number login
+  - [ ] OTP verification
+  - [ ] Google sign in
+  - [ ] Create new account
+- [ ] Design the admin dashboard flow
+  - [ ] Overview dashboard
+  - [ ] Appointment management
+  - [ ] Blog management
+  - [ ] Patient record management
+  - [ ] Receptionist management
+  - [ ] Reports and exports
+- [ ] Define mobile-first responsive behavior
+  - [ ] Small screens
+  - [ ] Tablet screens
+  - [ ] Desktop screens
+
+## Phase 3 - Frontend foundation
+- [ ] Build the global layout
+  - [ ] Header
+  - [ ] Footer
+  - [ ] Navigation
+  - [ ] Role-aware dashboard entry points
+- [ ] Create shared UI components
+  - [ ] Buttons
+  - [ ] Inputs
+  - [ ] Selects
+  - [ ] Cards
+  - [ ] Dialogs
+  - [ ] Tables
+  - [ ] Toast notifications
+  - [ ] Loading states
+- [ ] Create shared utility layers
+  - [ ] API client
+  - [ ] Auth session handler
+  - [ ] Form validation helpers
+  - [ ] Date and time helpers
+  - [ ] Currency helpers
+- [ ] Establish visual identity
+  - [ ] Calm clinical color palette
+  - [ ] Typography system
+  - [ ] Spacing scale
+  - [ ] Icon set
+  - [ ] Consistent page rhythm
+- [ ] Implement the home page shell
+  - [ ] Placeholder content zones for client-provided information
+  - [ ] Reusable content blocks
+  - [ ] SEO metadata
+- [ ] Implement the blog page shell
+  - [ ] Blog list layout
+  - [ ] Blog detail layout
+  - [ ] Empty states
+- [ ] Implement the appointment page shell
+  - [ ] Booking form structure
+  - [ ] Schedule selector
+  - [ ] Payment handoff state
+  - [ ] Success and error states
+- [ ] Implement the sign in page shell
+  - [ ] Login form
+  - [ ] OTP panel
+  - [ ] Google login button
+  - [ ] Account creation form
+
+## Phase 4 - Authentication and user accounts
+- [ ] Integrate Firebase Auth on the frontend
+  - [ ] Phone OTP login
+  - [ ] Google sign in
+  - [ ] Account linking rules if needed
+- [ ] Sync authenticated users to backend database
+  - [ ] Create or update patient profile records
+  - [ ] Store provider identity and auth metadata
+- [ ] Build role-based access control
+  - [ ] Doctor role
+  - [ ] Receptionist role
+  - [ ] Patient role
+  - [ ] Public guest role
+- [ ] Implement session management
+  - [ ] Persist login state
+  - [ ] Logout flow
+  - [ ] Token refresh handling
+- [ ] Protect dashboard routes
+  - [ ] Redirect unauthenticated users
+  - [ ] Prevent unauthorized page access
+  - [ ] Hide unauthorized actions in the UI
+- [ ] Build receptionist account lifecycle
+  - [ ] Doctor can create receptionist accounts
+  - [ ] Doctor can edit receptionist permissions
+  - [ ] Doctor can revoke access
+
+## Phase 5 - Database design and backend foundation
+- [ ] Design PostgreSQL schema
+  - [ ] Users table
+  - [ ] Roles and permissions tables
+  - [ ] Patient profiles table
+  - [ ] Appointments table
+  - [ ] Payments table
+  - [ ] Refund requests table
+  - [ ] Blog posts table
+  - [ ] Doctor notes and patient record table
+  - [ ] Notification log table
+  - [ ] Audit log table
+  - [ ] Export log table
+- [ ] Define relationships and constraints
+  - [ ] User-to-role mapping
+  - [ ] One patient to many appointments
+  - [ ] One appointment to one payment record
+  - [ ] One appointment to many status changes
+  - [ ] One doctor to many patient notes
+- [ ] Build backend project skeleton
+  - [ ] App bootstrap
+  - [ ] Config loader
+  - [ ] Database connection
+  - [ ] Error handling middleware
+  - [ ] Request validation middleware
+  - [ ] Logging middleware
+- [ ] Build authorization middleware
+  - [ ] Role checks
+  - [ ] Permission checks
+  - [ ] Ownership checks for patient data
+- [ ] Build admin-only guardrails for sensitive data
+  - [ ] Prevent patient record access outside admin scope
+  - [ ] Log every sensitive access attempt
+
+## Phase 6 - Appointment booking system
+- [ ] Create availability model
+  - [ ] Fixed appointment slots
+  - [ ] Slot duration rules
+  - [ ] Daily working hours
+  - [ ] Breaks and blocked slots
+- [ ] Build slot management for doctor and receptionist
+  - [ ] Create slots
+  - [ ] Update slots
+  - [ ] Disable slots
+  - [ ] View slot calendar
+- [ ] Create booking API endpoints
+  - [ ] List available slots
+  - [ ] Create appointment booking
+  - [ ] Fetch appointment details
+  - [ ] Reschedule appointment
+  - [ ] Cancel appointment
+- [ ] Build booking validation rules
+  - [ ] Prevent double booking
+  - [ ] Prevent booking closed slots
+  - [ ] Prevent booking without payment
+  - [ ] Enforce cancellation window
+- [ ] Add booking confirmation workflow
+  - [ ] Pending payment state
+  - [ ] Confirmed state
+  - [ ] Rescheduled state
+  - [ ] Cancelled state
+  - [ ] Refunded or refund pending state
+- [ ] Add patient appointment history
+  - [ ] Upcoming appointments
+  - [ ] Past appointments
+  - [ ] Cancelled appointments
+  - [ ] Rescheduled appointments
+
+## Phase 7 - Payments and refund handling
+- [ ] Integrate Razorpay checkout
+  - [ ] Create order on backend
+  - [ ] Start checkout on frontend
+  - [ ] Verify payment signature
+  - [ ] Save transaction details
+- [ ] Tie payment to appointment booking
+  - [ ] Payment required before confirmation
+  - [ ] Mark booking as confirmed after successful verification
+- [ ] Build refund request flow
+  - [ ] Patient can request cancellation within 24 hours where applicable
+  - [ ] Create refund request record
+  - [ ] Notify admin for review
+  - [ ] Mark refund as approved or rejected
+- [ ] Define refund processing rules
+  - [ ] Manual approval by admin
+  - [ ] Refund to original payment method where supported
+  - [ ] Store refund status history
+- [ ] Add payment receipts and invoices
+  - [ ] Generate invoice record
+  - [ ] Prepare invoice data for WhatsApp delivery
+  - [ ] Make invoice accessible in user account history
+
+## Phase 8 - WhatsApp notifications
+- [ ] Choose and configure WhatsApp API provider
+- [ ] Build notification templates
+  - [ ] Appointment confirmation
+  - [ ] Invoice message after booking
+  - [ ] Reminder on the day of the session
+  - [ ] Reschedule confirmation
+  - [ ] Cancellation confirmation
+  - [ ] Refund status update
+- [ ] Implement notification triggers
+  - [ ] Send invoice after successful booking
+  - [ ] Send reminder on session day
+  - [ ] Send update on reschedule
+  - [ ] Send update on cancellation and refund review
+- [ ] Store notification logs
+  - [ ] Delivery status
+  - [ ] Retry attempts
+  - [ ] Provider response
+- [ ] Add admin controls for notifications
+  - [ ] Enable or disable reminders
+  - [ ] Review failed deliveries
+
+## Phase 9 - Blog system
+- [ ] Create blog content model
+  - [ ] Title
+  - [ ] Slug
+  - [ ] Summary
+  - [ ] Cover image
+  - [ ] Body content
+  - [ ] Publish status
+  - [ ] Published date
+  - [ ] Author information
+- [ ] Build admin blog editor
+  - [ ] Create post
+  - [ ] Edit post
+  - [ ] Save draft
+  - [ ] Publish post
+  - [ ] Unpublish post
+- [ ] Restrict blog access by role
+  - [ ] Doctor full access
+  - [ ] Receptionist limited access if granted
+  - [ ] Public can only read published blogs
+- [ ] Add blog SEO features
+  - [ ] Metadata
+  - [ ] Open Graph tags
+  - [ ] Friendly URLs
+- [ ] Add blog moderation and audit trail
+  - [ ] Track who edited the post
+  - [ ] Track publish changes
+
+## Phase 10 - Patient records and clinical notes
+- [ ] Design the private patient record entity
+  - [ ] Patient identity connection
+  - [ ] Appointment connection
+  - [ ] Doctor notes
+  - [ ] Problem description
+  - [ ] Suggested cure or care plan
+  - [ ] Follow-up notes
+- [ ] Build doctor-only record creation flow
+  - [ ] Create new record after consultation
+  - [ ] Update existing record
+  - [ ] Save structured notes
+- [ ] Enforce strict admin-only access
+  - [ ] Doctor can create and manage records
+  - [ ] No patient access
+  - [ ] No receptionist access unless explicitly allowed in future, which is not the default
+- [ ] Log every record access and modification
+- [ ] Add export support for clinical records if required by admin policy
+- [ ] Store a separate Excel export for patient record data
+
+## Phase 11 - Admin dashboard and role management
+- [ ] Build the doctor dashboard
+  - [ ] Appointment overview
+  - [ ] Booking pipeline
+  - [ ] Patient records
+  - [ ] Blog management
+  - [ ] Receptionist management
+  - [ ] Monthly exports
+- [ ] Build receptionist dashboard permissions
+  - [ ] Show only granted pages and actions
+  - [ ] Hide sensitive modules by default
+  - [ ] Block unauthorized API actions server-side
+- [ ] Build receptionist management screens
+  - [ ] Create receptionist account
+  - [ ] Edit access permissions
+  - [ ] Disable account
+  - [ ] Audit account changes
+- [ ] Build appointment management controls
+  - [ ] View daily appointments
+  - [ ] Confirm bookings if allowed
+  - [ ] Reschedule on behalf of patient if allowed
+  - [ ] Handle cancellation review
+- [ ] Build report and export controls
+  - [ ] Filter by month
+  - [ ] Export appointment data to Excel
+  - [ ] Export payment data to Excel
+  - [ ] Export patient record data to Excel
+  - [ ] Download from admin dashboard
+- [ ] Build audit logs for admin actions
+  - [ ] Record who changed what and when
+  - [ ] Search and filter logs
+
+## Phase 12 - Monthly Excel exports
+- [ ] Define monthly export format
+  - [ ] Appointment count by month
+  - [ ] Revenue by month
+  - [ ] Refunds by month
+  - [ ] Cancellation counts
+  - [ ] Blog activity summary
+  - [ ] Patient record summary where permitted
+- [ ] Implement Excel generation on backend
+  - [ ] Appointment workbook
+  - [ ] Payment workbook
+  - [ ] Patient record workbook
+  - [ ] Combined admin workbook if needed
+- [ ] Add export download flow in admin dashboard
+  - [ ] Select month
+  - [ ] Generate report
+  - [ ] Download file
+  - [ ] Save export history
+- [ ] Add scheduled monthly export option if desired
+  - [ ] Automatic generation on a fixed schedule
+  - [ ] Admin notification after export is ready
+
+## Phase 13 - Security, privacy, and compliance
+- [ ] Protect sensitive routes with strong authorization checks
+- [ ] Encrypt sensitive data where appropriate
+- [ ] Avoid exposing patient record content in public APIs
+- [ ] Validate all form inputs and request payloads
+- [ ] Sanitize rich text blog content
+- [ ] Add rate limiting for auth and booking endpoints
+- [ ] Add CSRF protection where needed
+- [ ] Use secure secrets handling for production
+- [ ] Define data retention and deletion policy
+- [ ] Prepare privacy policy and terms of service content
+- [ ] Review WhatsApp consent requirements
+- [ ] Review payment and refund disclosure text
+
+## Phase 14 - Testing and quality assurance
+- [ ] Write unit tests for core business logic
+  - [ ] Booking rules
+  - [ ] Payment verification
+  - [ ] Refund window logic
+  - [ ] Role permission checks
+  - [ ] Export generation logic
+- [ ] Write integration tests for API endpoints
+  - [ ] Auth flows
+  - [ ] Appointment flows
+  - [ ] Blog CRUD
+  - [ ] Admin role management
+  - [ ] Patient record creation
+- [ ] Write UI tests for critical pages
+  - [ ] Home
+  - [ ] Blog
+  - [ ] Appointment booking
+  - [ ] Sign in
+  - [ ] Admin dashboard
+- [ ] Test edge cases
+  - [ ] Duplicate slot booking
+  - [ ] Failed payment
+  - [ ] Cancel after cutoff time
+  - [ ] Unauthorized access attempts
+  - [ ] Notification failure retries
+- [ ] Run accessibility checks
+- [ ] Run responsive design checks on mobile, tablet, and desktop
+- [ ] Perform manual QA with a doctor and receptionist workflow
+
+## Phase 15 - Deployment and release
+- [ ] Prepare production environments
+  - [ ] Frontend environment
+  - [ ] Backend environment
+  - [ ] Database environment
+  - [ ] External service environment
+- [ ] Configure domain and SSL
+- [ ] Deploy frontend to Vercel
+- [ ] Deploy backend to Render or Fly
+- [ ] Point app to Supabase PostgreSQL
+- [ ] Verify production auth providers
+- [ ] Verify Razorpay live mode
+- [ ] Verify WhatsApp API live mode
+- [ ] Run smoke tests after deployment
+- [ ] Configure monitoring and error reporting
+- [ ] Configure backup and restore process
+
+## Phase 16 - Content handoff and maintenance
+- [ ] Create admin usage guide
+- [ ] Create receptionist usage guide
+- [ ] Create blog posting guide for doctor
+- [ ] Create appointment and refund handling guide
+- [ ] Train the client on content updates
+- [ ] Document environment variables and deployment steps
+- [ ] Document backup and recovery process
+- [ ] Plan future enhancements
+  - [ ] SMS notifications
+  - [ ] Video consultation support
+  - [ ] Patient portal enhancements
+  - [ ] Multi-doctor support
+  - [ ] Analytics dashboard
+  - [ ] Automated refund integration if approved later
+
+## Suggested build order
+- [ ] Set up monorepo and shared tooling
+- [ ] Implement auth and role-based access
+- [ ] Build the database schema and API foundation
+- [ ] Build appointment booking and payment flow
+- [ ] Add WhatsApp notifications
+- [ ] Add blog management
+- [ ] Add patient record module
+- [ ] Add admin dashboard and Excel exports
+- [ ] Test, secure, and deploy
